@@ -1,0 +1,129 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>MEU PLAY</title>
+<style>
+:root{--bg:#0b0b10;--sf:#181822;--tx:#f4f4f7;--mu:#9b9bab;--ac:#e50914;--bd:#2b2b38}
+@media(prefers-color-scheme:light){:root{--bg:#f6f6f8;--sf:#fff;--tx:#14141a;--mu:#5d5d6b;--bd:#d9d9e0}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,Segoe UI,Roboto,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+button{font:inherit;cursor:pointer;border:0;border-radius:6px;padding:9px 14px;background:var(--ac);color:#fff}button.g{background:var(--sf);color:var(--tx);border:1px solid var(--bd)}
+button:focus-visible,.card:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #4da3ff;outline-offset:2px}
+input,select,textarea{font:inherit;background:var(--sf);color:var(--tx);border:1px solid var(--bd);border-radius:6px;padding:9px;width:100%}textarea{min-height:64px}
+.hd{display:flex;gap:10px;align-items:center;padding:10px 16px;position:sticky;top:0;background:var(--bg);z-index:5;flex-wrap:wrap}
+.logo{color:var(--ac);font-weight:900;font-size:24px;letter-spacing:1px}.hd input{width:180px}
+.nav{display:flex;gap:2px;overflow-x:auto;flex:1 1 100%;order:3}.nav button{background:none;color:var(--mu);white-space:nowrap;border-radius:0}.nav button.on{color:var(--tx);font-weight:700;border-bottom:3px solid var(--ac)}
+@media(min-width:900px){.nav{flex:1;order:0}}
+.ct{padding:4px 16px 48px}h3{margin:22px 0 8px}.mu{color:var(--mu)}.er{color:#ff6b6b;min-height:1.2em}
+.row{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.card{flex:0 0 140px;aspect-ratio:2/3;border-radius:8px;position:relative;overflow:hidden;background:linear-gradient(145deg,#4a1d6b,#b3283d);cursor:pointer;color:#fff}.card.w{flex-basis:230px;aspect-ratio:16/9}.grid .card{flex:none;width:100%}.grid .card.w{aspect-ratio:16/9;grid-column:span 2}
+.card .t{position:absolute;inset:0;display:flex;align-items:flex-end;padding:8px;font-weight:700;font-size:13px;word-break:break-word}.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.card.lkd img{filter:blur(14px)}.lk{position:absolute;top:6px;right:8px;font-size:20px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0}.chips button{white-space:nowrap}
+.em{text-align:center;padding:48px 16px;color:var(--mu);max-width:520px;margin:auto}
+dialog{background:var(--sf);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:0;width:min(880px,96vw);max-height:94vh;overflow:auto}dialog::backdrop{background:#000c}
+.box{padding:18px;position:relative}.auth{max-width:440px;margin:6vh auto;display:flex;flex-direction:column;gap:12px}.fm{display:flex;flex-direction:column;gap:8px}
+.x{position:absolute;top:10px;right:10px}.cv{float:left;width:120px;border-radius:8px;margin:0 14px 8px 0}.bt{display:flex;gap:8px;flex-wrap:wrap;clear:both;margin:10px 0}
+.eps{display:flex;flex-direction:column;gap:6px;margin-top:10px}.ep{text-align:left}
+.pf{display:flex;gap:12px;flex-wrap:wrap}.pf button{width:110px;height:110px;font-size:15px}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:10px}
+.vw{position:relative;background:#000;aspect-ratio:16/9}video{width:100%;height:100%;display:block}
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;text-align:center;padding:16px;background:#1b1b26;color:#fff}.ov[hidden]{display:none}
+.sp{width:38px;height:38px;border:4px solid #fff4;border-top-color:#fff;border-radius:50%;animation:s 1s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
+.ctl{display:flex;gap:12px;flex-wrap:wrap;align-items:end;padding-top:12px}.ctl label{display:flex;flex-direction:column;font-size:13px;color:var(--mu);min-width:140px}
+.ar{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--bd);flex-wrap:wrap}
+#ts{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));background:#222;color:#fff;padding:10px 16px;border-radius:8px;z-index:99;max-width:90vw}#ts[hidden]{display:none}
+</style></head><body><div id="app"></div><dialog id="dd"></dialog><dialog id="pl"></dialog><dialog id="dg"></dialog><div id="ts" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const CATS=['TV aberta','TV fechada','Esportes','Notícias','Filmes','Entretenimento','Infantil','Adulto 18+'];
+const TY={channel:'Canal',movie:'Filme',series:'Série',cartoon:'Desenho'},PL={channel:'Canais',movie:'Filmes',series:'Séries',cartoon:'Desenhos'};
+const TABS=[['home','Início'],['channel','Canais'],['movie','Filmes'],['series','Séries'],['cartoon','Desenhos'],['fav','Favoritos'],['hist','Histórico']];
+let tok=ls.get('mp_t')||'',D={items:[],profiles:[],fav:{},hist:{}},P=null,V={tab:'home',q:'',cat:'',season:0,edit:null},T={},cur=null,stopF=()=>{},dI=null;
+const toast=m=>{const t=$('#ts');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,4500)};
+async function api(m,p,b){let r;try{r=await fetch('/api'+p,{method:m,headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:b?JSON.stringify(b):undefined})}catch(e){throw new Error('Sem conexão com o servidor.')}
+ let j={};try{j=await r.json()}catch(e){}if(r.status===401&&tok){tok='';ls.del('mp_t');boot();throw new Error(j.error||'Sessão expirada.')}if(!r.ok)throw new Error(j.error||'Erro '+r.status);return j}
+const load=async()=>{D=await api('GET','/data')},find=id=>D.items.find(i=>i.id===id);
+async function boot(){let s;try{s=await(await fetch('/api/status')).json()}catch(e){$('#app').innerHTML='<div class="box auth"><div class="logo">MEU PLAY</div><h2>Servidor indisponível</h2><p>Não foi possível falar com o servidor. Confirme que ele está em execução.</p><button data-a="reload">Tentar novamente</button></div>';return}
+ if(!s.setup||!tok)return auth(!s.setup);try{await load();P=null;profs()}catch(e){if(!tok)auth(false)}}
+function auth(setup){$('#app').innerHTML=`<form data-f="${setup?'setup':'login'}" class="box auth"><div class="logo">MEU PLAY</div><h2>${setup?'Primeiro acesso: crie a conta administradora':'Entrar'}</h2><input name="user" placeholder="Usuário" required autocomplete="username"><input name="pass" type="password" placeholder="Senha (mín. 6 caracteres)" required autocomplete="${setup?'new-password':'current-password'}">${setup?'<input name="pin" inputmode="numeric" placeholder="PIN de 4 a 8 dígitos (protege Admin e Adulto 18+)" required>':''}<button>${setup?'Criar conta':'Entrar'}</button></form>`}
+function profs(){$('#app').innerHTML=`<div class="box auth"><div class="logo">MEU PLAY</div><h2>Quem está assistindo?</h2><div class="pf">${D.profiles.map(p=>`<button class="g" data-a="pick" data-id="${p.id}">${p.kids?'🧒':'👤'}<br>${esc(p.name)}${p.kids?'<br><small>infantil</small>':''}</button>`).join('')}</div><form data-f="prof" class="fm"><h3>Novo perfil</h3><input name="name" placeholder="Nome" required><label><input type="checkbox" name="kids" style="width:auto"> Perfil infantil (só conteúdo Infantil e Desenhos)</label><button>Adicionar perfil (pede PIN)</button></form><button class="g" data-a="out">Sair da conta</button></div>`}
+function main(){$('#app').innerHTML=`<header class="hd"><span class="logo">MEU PLAY</span><input id="q" type="search" placeholder="Pesquisar" value="${esc(V.q)}"><button class="g" data-a="profs">${esc(P.name)} ⇄</button><button class="g" data-a="out">Sair</button><nav class="nav">${TABS.concat(P.kids?[]:[['admin','Admin']]).map(([k,v])=>`<button data-a="tab" data-v="${k}" class="${V.tab===k?'on':''}">${v}</button>`).join('')}</nav></header><main class="ct" id="ct"></main>`;ct()}
+const adult=i=>i.cat==='Adulto 18+',vis=i=>!P.kids||(!adult(i)&&(i.cat==='Infantil'||i.type==='cartoon')),match=i=>!V.q||(i.title+' '+i.cat+' '+(i.synopsis||'')).toLowerCase().includes(V.q.toLowerCase());
+const L=t=>D.items.filter(i=>vis(i)&&(!t||i.type===t)&&match(i));
+const card=i=>`<div class="card ${i.type==='channel'?'w':''} ${i.locked?'lkd':''}" tabindex="0" data-a="open" data-id="${i.id}"><div class="t">${esc(i.title)}</div>${i.cover?`<img src="${esc(i.cover)}" alt="" loading="lazy" onerror="this.remove()">`:''}${i.locked?'<span class="lk">🔒</span>':''}</div>`;
+const row=(t,l)=>l.length?`<h3>${esc(t)}</h3><div class="row">${l.map(card).join('')}</div>`:'',grid=(l,m)=>l.length?`<div class="grid">${l.map(card).join('')}</div>`:empty(m||'Nada encontrado.');
+const empty=m=>`<div class="em"><div style="font-size:42px">📺</div><p>${m}</p></div>`;
+function home(){if(V.q)return grid(L());
+ if(!D.items.length)return empty(P.kids?'Ainda não há conteúdo. Peça a um responsável para cadastrar.':'Nenhum conteúdo cadastrado. Abra <b>Admin</b> e cadastre canais, filmes, séries e desenhos com links de transmissão <b>autorizados</b>. O MEU PLAY não traz conteúdo próprio.');
+ const by=ids=>ids.map(find).filter(x=>x&&vis(x));let h=row('Continuar assistindo',by((D.hist[P.id]||[]).map(x=>x.id)))+row('Minha lista',by(D.fav[P.id]||[]));
+ for(const t of Object.keys(TY)){const l=L(t);[...new Set(l.map(i=>i.cat))].forEach(c=>h+=row(PL[t]+' · '+c,l.filter(i=>i.cat===c)))}
+ return h||empty('Nada disponível neste perfil.')}
+function tabv(){const l=L(V.tab),cs=V.tab==='channel'?CATS.filter(c=>!P.kids||c==='Infantil'):[...new Set(l.map(i=>i.cat))],f=V.cat?l.filter(i=>i.cat===V.cat):l;
+ return `<div class="chips">${['',...cs].map(c=>`<button data-a="chip" data-v="${esc(c)}" class="${V.cat===c?'':'g'}">${esc(c)||'Todas'} (${c?l.filter(i=>i.cat===c).length:l.length})</button>`).join('')}</div>`+grid(f,`Nenhum item${V.cat?' em “'+esc(V.cat)+'”':''} cadastrado. É preciso cadastrar uma fonte autorizada no painel Admin.`)}
+function lst(){const ids=V.tab==='fav'?(D.fav[P.id]||[]):(D.hist[P.id]||[]).map(x=>x.id);return grid(ids.map(find).filter(x=>x&&vis(x)&&match(x)),V.tab==='fav'?'Você ainda não favoritou nada.':'Seu histórico está vazio.')}
+function ct(){$('#ct').innerHTML=V.tab==='admin'?admin():V.tab==='home'?home():V.tab==='fav'||V.tab==='hist'?lst():tabv()}
+function pin(){return new Promise(res=>{const d=$('#dg');d.innerHTML='<form class="box fm"><h3>🔒 Área protegida</h3><p class="mu">Digite o PIN para continuar.</p><input id="pn" type="password" inputmode="numeric" autocomplete="off"><p id="pe" class="er"></p><div class="bt"><button type="button" class="g" id="pc">Cancelar</button><button>Confirmar</button></div></form>';
+ d.firstChild.onsubmit=async e=>{e.preventDefault();try{await api('POST','/pin',{pin:$('#pn').value});D.unlocked=true;d.close();res(true)}catch(x){$('#pe').textContent=x.message}};$('#pc').onclick=()=>{d.close();res(false)};d.oncancel=()=>res(false);d.showModal();$('#pn').focus()})}
+async function open(id){let i=find(id);if(!i)return;if(i.locked){if(!await pin())return;await load();i=find(id)}if(i.type==='channel')return play(i);detail(i)}
+function detail(i){dI=i.id;const d=$('#dd'),fv=(D.fav[P.id]||[]).includes(i.id),sn=i.seasons||[];if(V.season>=sn.length)V.season=0;
+ d.innerHTML=`<div class="box"><button class="g x" data-a="close">✕</button>${i.cover?`<img class="cv" src="${esc(i.cover)}" alt="" onerror="this.remove()">`:''}<h2>${esc(i.title)}</h2><p class="mu">${TY[i.type]} · ${esc(i.cat)}</p><p>${esc(i.synopsis)||'Sem sinopse cadastrada.'}</p><div class="bt">${sn.length?'':`<button data-a="watch" data-id="${i.id}">▶ Assistir</button>`}${i.trailer?`<button class="g" data-a="trailer" data-id="${i.id}">🎬 Trailer</button>`:''}<button class="g" data-a="fav" data-id="${i.id}">${fv?'★ Na minha lista':'☆ Favoritar'}</button></div>${sn.length?`<h3>Episódios</h3><select data-c="season">${sn.map((s,k)=>`<option value="${k}" ${k===V.season?'selected':''}>Temporada ${s.n}</option>`).join('')}</select><div class="eps">${sn[V.season].eps.map((e,k)=>`<button class="g ep" data-a="ep" data-id="${i.id}" data-s="${V.season}" data-e="${k}">▶ ${k+1}. ${esc(e.t)||'Episódio '+(k+1)}</button>`).join('')}</div>`:''}</div>`;if(!d.open)d.showModal()}
+async function fav(id){const a=D.fav[P.id]=D.fav[P.id]||[],k=a.indexOf(id);k<0?a.push(id):a.splice(k,1);await api('PUT','/fav/'+P.id,{ids:a});detail(find(id));ct()}
+function hist(id){D.hist[P.id]=[{id,at:Date.now()},...(D.hist[P.id]||[]).filter(x=>x.id!==id)].slice(0,50);api('PUT','/hist/'+P.id,{list:D.hist[P.id]}).catch(()=>{});if(V.tab==='home')ct()}
+function play(i,s,e){let u=i.url,t=i.title;if(i.seasons){const sn=i.seasons[s],ep=sn&&sn.eps[e];if(!ep)return toast('Episódio não encontrado.');u=ep.u;t+=` — T${sn.n} E${e+1}${ep.t?' · '+ep.t:''}`}hist(i.id);start({title:t,url:u,subs:i.subs||[]})}
+function trailer(i){if(/\.(m3u8|mp4|webm)(\?|#|$)/i.test(i.trailer))start({title:i.title+' — Trailer',url:i.trailer,subs:[]});else window.open(i.trailer,'_blank','noopener')}
+const mm=er=>({1:'Reprodução interrompida.',2:'Erro de rede: o link não respondeu ou está bloqueado (CORS).',3:'O vídeo está corrompido ou não pôde ser decodificado.',4:'Formato não suportado ou link indisponível.'}[er&&er.code]||'Não foi possível reproduzir esta transmissão.');
+function loadSrc(v,url,cb,ms){let h,done=0,tm;const end=()=>{done=1;clearTimeout(tm)},ok=()=>{if(!done){end();cb.ok(h)}},bad=m=>{end();cb.fail(m)},er=()=>bad(mm(v.error));
+ v.addEventListener('loadeddata',ok);v.addEventListener('error',er);tm=setTimeout(()=>bad('Tempo esgotado: a transmissão não respondeu em '+ms/1000+' s.'),ms);
+ const hl=/\.m3u8(\?|#|$)/i.test(url);
+ if(hl&&window.Hls&&Hls.isSupported()){h=new Hls();h.on(Hls.Events.ERROR,(_,d)=>{if(d.fatal)bad('Falha na transmissão HLS ('+d.details+'). O link pode estar offline ou sem CORS liberado.')});h.loadSource(url);h.attachMedia(v)}
+ else if(hl&&!v.canPlayType('application/vnd.apple.mpegurl'))bad('Este dispositivo não consegue reproduzir HLS.');
+ else v.src=url;
+ return()=>{end();v.removeEventListener('loadeddata',ok);v.removeEventListener('error',er);if(h)h.destroy();v.removeAttribute('src');v.load()}}
+const PLH='<div class="box"><div class="ph"><b id="pt"></b><button class="g" data-a="xpl">✕ Fechar</button></div><div class="vw"><video id="vd" controls autoplay playsinline preload="auto"></video><div class="ov" id="ov"></div></div><div class="ctl"><label>Qualidade<select id="ql"><option value="-1">Automática</option></select></label><label>Legendas<select id="st"><option value="0">Desligadas</option></select></label><button class="g" data-a="fs">⛶ Tela cheia</button></div></div>';
+const ov=h=>{const o=$('#ov');o.hidden=!h;o.innerHTML=h||''},ovL=()=>ov('<div class="sp"></div><div>Carregando…</div>'),ovE=m=>ov(`<div style="font-size:40px">⚠️</div><div>${esc(m)}</div><div class="bt"><button data-a="retry">Tentar novamente</button><button class="g" data-a="xpl">Fechar</button></div>`);
+function start(o){if(o)cur=o;const d=$('#pl');if(!d.open){d.innerHTML=PLH;d.showModal()}stopF();stopF=()=>{};$('#pt').textContent=cur.title;const v=$('#vd'),ql=$('#ql'),st=$('#st');
+ ql.innerHTML='<option value="-1">Automática</option>';st.innerHTML='<option value="0">Desligadas</option>';v.querySelectorAll('track').forEach(t=>t.remove());
+ if(!cur.url)return ovE('Fonte de transmissão não cadastrada. Este conteúdo precisa ser cadastrado com um link autorizado no painel Admin.');
+ if(cur.subs.length)v.crossOrigin='anonymous';else v.removeAttribute('crossorigin');
+ cur.subs.forEach((s,k)=>{const t=document.createElement('track');t.kind='subtitles';t.label=s.label||'Legenda '+(k+1);t.srclang='pt';t.src=s.url;v.appendChild(t);st.add(new Option(t.label,k+1))});
+ st.onchange=()=>[...v.textTracks].forEach((t,k)=>t.mode=k+1===+st.value?'showing':'disabled');
+ ovL();stopF=loadSrc(v,cur.url,{ok:h=>{ov('');if(h&&h.levels.length>1){h.levels.forEach((l,k)=>ql.add(new Option(l.height?l.height+'p':Math.round(l.bitrate/1000)+' kbps',k)));ql.onchange=()=>h.currentLevel=+ql.value}},fail:ovE},20000)}
+$('#pl').addEventListener('close',()=>{stopF();stopF=()=>{}});
+function testUrl(u){return new Promise(r=>{const v=document.createElement('video');v.muted=true;v.preload='auto';let c;const f=x=>{setTimeout(()=>c&&c());r(x)};c=loadSrc(v,u,{ok:()=>f({ok:1}),fail:m=>f({ok:0,msg:m})},12000)})}
+const urls=i=>(i.seasons?i.seasons.flatMap(s=>s.eps.map(e=>e.u)):[i.url]).filter(Boolean);
+async function testItem(i){const us=urls(i);if(!us.length){T[i.id]={ok:0,msg:'Sem link cadastrado'};return al()}T[i.id]='run';al();let n=0,msg='';for(const u of us){const r=await testUrl(u);if(r.ok)n++;else msg=msg||r.msg}T[i.id]={ok:n===us.length,msg:`${n}/${us.length} links ok. ${msg}`};al()}
+const badge=i=>{const t=T[i.id];return t==='run'?'⏳ testando…':!t?(urls(i).length?'⚪ não testado':'⚠️ sem link'):t.ok?'✅ reproduz':'❌ '+esc(t.msg)};
+const al=()=>{const x=$('#al');if(x)x.innerHTML=alist()};
+const alist=()=>D.items.length?D.items.map(i=>`<div class="ar"><div><b>${esc(i.title)}</b> <small class="mu">${TY[i.type]} · ${esc(i.cat)}</small><br><small>${badge(i)}</small></div><div class="bt"><button class="g" data-a="test" data-id="${i.id}">Testar</button><button class="g" data-a="edit" data-id="${i.id}">Editar</button><button class="g" data-a="del" data-id="${i.id}">Excluir</button></div></div>`).join(''):'<p class="mu">Nada cadastrado ainda.</p>';
+function admin(){const e=V.edit||{},eps=(e.seasons||[]).flatMap(s=>s.eps.map(x=>`${s.n};${x.t};${x.u}`)).join('\n'),sb=(e.subs||[]).map(x=>x.label+';'+x.url).join('\n'),cl=[...new Set([...CATS,...D.items.map(i=>i.cat)])].map(c=>`<option value="${esc(c)}">`).join('');
+ return `<h3>${e.id?'Editar':'Cadastrar'} conteúdo</h3><form data-f="item" class="fm"><select name="type">${Object.entries(TY).map(([k,v])=>`<option value="${k}" ${e.type===k?'selected':''}>${v}</option>`).join('')}</select><input name="title" placeholder="Título" required value="${esc(e.title)}"><input name="cat" list="cl" placeholder="Categoria (ex.: TV aberta, Ação, Infantil, Adulto 18+)" required value="${esc(e.cat)}"><datalist id="cl">${cl}</datalist><input name="cover" placeholder="URL da capa (https://…)" value="${esc(e.cover)}"><textarea name="synopsis" placeholder="Sinopse">${esc(e.synopsis)}</textarea><input name="trailer" placeholder="URL do trailer (opcional; .mp4/.m3u8 toca aqui, outros abrem em nova aba)" value="${esc(e.trailer)}"><input name="url" placeholder="Canal ou filme: URL de transmissão autorizada (.m3u8, .mp4, .webm)" value="${esc(e.url)}"><textarea name="eps" placeholder="Série ou desenho: um episódio por linha → temporada;título;url">${esc(eps)}</textarea><textarea name="subs" placeholder="Legendas WebVTT, uma por linha → Português;https://…/pt.vtt">${esc(sb)}</textarea><div class="bt"><button>Salvar</button>${e.id?'<button type="button" class="g" data-a="cancel">Cancelar</button>':''}</div></form>
+<h3>Conteúdos (${D.items.length}) <button class="g" data-a="testall">Testar todos os links</button></h3><div id="al">${alist()}</div>
+<h3>Perfis</h3>${D.profiles.map(p=>`<div class="ar"><span>${p.kids?'🧒':'👤'} ${esc(p.name)}</span>${D.profiles.length>1?`<button class="g" data-a="delp" data-id="${p.id}">Excluir</button>`:''}</div>`).join('')}
+<h3>Alterar PIN</h3><form data-f="pinch" class="fm"><input name="pin" inputmode="numeric" placeholder="Novo PIN (4 a 8 dígitos)" required><button>Salvar PIN</button></form>`}
+function fromForm(f){const g=n=>f.elements[n].value.trim(),se={};g('eps').split('\n').forEach(l=>{const[a,b,c]=l.split(';').map(x=>x.trim());if(!c)return;const n=+a||1;(se[n]=se[n]||{n,eps:[]}).eps.push({t:b,u:c})});
+ return{id:V.edit&&V.edit.id,type:g('type'),title:g('title'),cat:g('cat'),cover:g('cover'),synopsis:g('synopsis'),trailer:g('trailer'),url:g('url'),seasons:Object.values(se),subs:g('subs').split('\n').map(l=>{const[a,b]=l.split(';');return{label:(a||'').trim(),url:(b||'').trim()}}).filter(s=>s.url)}}
+async function act(a,id,b){switch(a){
+ case'reload':location.reload();break;
+ case'tab':if(b.dataset.v==='admin'&&!D.unlocked){if(!await pin())return;await load()}V.tab=b.dataset.v;V.cat='';V.edit=null;main();break;
+ case'chip':V.cat=b.dataset.v;ct();break;
+ case'pick':P=D.profiles.find(p=>p.id===id);await api('POST','/lock');await load();V={tab:'home',q:'',cat:'',season:0,edit:null};main();break;
+ case'profs':P=null;await api('POST','/lock');await load();profs();break;
+ case'out':ls.del('mp_t');tok='';boot();break;
+ case'open':open(id);break;case'close':$('#dd').close();break;case'fav':fav(id);break;
+ case'watch':play(find(id));break;case'ep':play(find(id),+b.dataset.s,+b.dataset.e);break;case'trailer':trailer(find(id));break;
+ case'xpl':$('#pl').close();break;case'retry':start();break;
+ case'fs':{const v=$('#vd'),f=v.requestFullscreen||v.webkitRequestFullscreen||v.webkitEnterFullscreen;f?f.call(v):toast('Tela cheia indisponível neste dispositivo.');break}
+ case'edit':V.edit=find(id);ct();scrollTo(0,0);break;case'cancel':V.edit=null;ct();break;
+ case'del':if(confirm('Excluir este conteúdo?')){await api('DELETE','/items/'+id);await load();ct()}break;
+ case'delp':if(confirm('Excluir este perfil?')){await api('DELETE','/profiles/'+id);await load();ct()}break;
+ case'test':testItem(find(id));break;case'testall':for(const i of D.items)await testItem(i);toast('Teste concluído.');break}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act(b.dataset.a,b.dataset.id,b).catch(x=>toast(x.message))});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('card'))e.target.click()});
+document.addEventListener('input',e=>{if(e.target.id==='q'){V.q=e.target.value;if(V.tab!=='admin')ct()}});
+document.addEventListener('change',e=>{if(e.target.dataset.c==='season'){V.season=+e.target.value;detail(find(dI))}});
+document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,k=f.dataset.f;if(!k)return;try{
+ if(k==='setup'||k==='login'){const r=await fetch('/api/'+k,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user:f.elements.user.value.trim(),pass:f.elements.pass.value,pin:f.elements.pin?f.elements.pin.value.trim():''})}),j=await r.json();if(!r.ok)throw new Error(j.error);tok=j.token;ls.set('mp_t',tok);boot()}
+ else if(k==='prof'){if(!D.unlocked&&!await pin())return;await api('POST','/profiles',{name:f.elements.name.value,kids:f.elements.kids.checked});await load();profs()}
+ else if(k==='item'){await api('POST','/items',fromForm(f));V.edit=null;await load();ct();toast('Conteúdo salvo.')}
+ else if(k==='pinch'){await api('POST','/pin/change',{pin:f.elements.pin.value.trim()});f.reset();toast('PIN alterado.')}
+}catch(x){toast(x.message||'Erro inesperado.')}});
+boot();
+</script></body></html>
